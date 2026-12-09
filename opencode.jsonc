@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Đọc skill dùng chung của nhóm từ thư mục .cursor/skills
+  "skills": [".cursor/skills"],
+
+  // Luôn hỏi trước khi sửa file hoặc chạy lệnh shell
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+  ],
+}
