@@ -1,7 +1,7 @@
 # Quy tắc làm việc của nhóm
 
-1. **Không sửa file trên nhánh `main`.** Nếu đang ở `main`, hãy tạo nhánh mới (ví dụ `feature/<tên>`, `fix/<tên>`) trước khi thay đổi bất kỳ file nào. Không commit hay push trực tiếp lên `main`.
-2. **Đọc trước, sửa sau.** Xem code và quy ước hiện có (cấu trúc thư mục, cách đặt tên, style) rồi mới sửa. Thay đổi phải nhất quán với phần code xung quanh.
-3. **Làm nhỏ, đúng phạm vi.** Chỉ sửa những gì yêu cầu nêu ra. Không refactor, đổi tên hay thêm dependency ngoài phạm vi khi chưa hỏi. Giữ app chạy thuần trên trình duyệt: lưu dữ liệu bằng `localStorage`, dùng emoji/màu sắc thay ảnh, không thêm bước build hay server.
-4. **Hỏi trước khi hành động rủi ro.** Xin xác nhận trước khi xóa file, ghi đè nội dung, chạy lệnh phá hủy (`reset --hard`, `clean`, `push --force`...) hoặc cài thêm package. Không đưa secret, khóa API hay file `.env` vào repo.
-5. **Kiểm tra trước khi báo xong.** Mở `index.html` trực tiếp trên trình duyệt, thử luồng vừa sửa và đảm bảo không có lỗi trong console. Báo cáo rõ đã sửa gì và đã kiểm tra thế nào.
+1. **Không sửa file trực tiếp trên `main`.** Luôn tạo nhánh mới (`feature/<tên>`) trước khi làm việc. Người tạo PR và người merge PR phải khác nhau.
+2. **Đọc kỹ trước khi sửa.** Xem cấu trúc code hiện có và đối chiếu với điều kiện hoàn thành của Issue. Chỉ làm 1 task tại một thời điểm, làm xong thì dừng lại, không tự ý làm sang task khác.
+3. **Làm đúng phạm vi & đúng công nghệ.** Không tự ý thêm tính năng ngoài yêu cầu. Chỉ dùng **HTML, CSS, JavaScript thuần** (không dùng React, Vite, Node.js hay server), lưu dữ liệu bằng `localStorage`, dùng emoji/màu sắc thay cho hình ảnh.
+4. **Hỏi trước khi thao tác rủi ro.** Xác nhận kỹ các lệnh Git/hệ thống mà OpenCode đề xuất trước khi bấm cho phép. Không đưa file `.env` hay API key lên repo.
+5. **Kiểm tra trực tiếp trên trình duyệt trước khi tạo PR.** Mở file `index.html` bằng cách nhấp đúp (double-click) để kiểm tra luồng hoạt động và đảm bảo không có lỗi trên console.
