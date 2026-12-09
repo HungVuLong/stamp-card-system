@@ -1,45 +1,47 @@
-# stamp-card-system
+# パン屋のスタンプカード
 
-- Nhóm: 3 người
-  - Leader: ゴー・カック・クオン
-  - FE: グエン・グエン・フイ
-  - BE: フーン・ブ・ロン
-- Chủ đề: stamp-card-system
-- Khách hàng: (khách hàng trong danh sách chủ đề)
-- Thao tác trình bày: (thao tác sẽ bấm khi trình bày)
+- チーム：チーム7
+  - ゴー・カック・クオン（NGÔ KHẮC CƯỜNG）：PM
+  - フン・ヴー・ロン（HUNG VU LONG）：BE・テックリード
+  - グエン・グエン・フイ（NGUYEN NGUYEN HUY）：FE・QA
+- テーマ：スタンプカード
+- 依頼主：パン屋
+- 発表で見せる操作：500円の会計でスタンプを1個付与し、スタンプが10個貯まったら300円割引券と交換できることを確認する。
 
-## Cách chạy
+## 起動方法
 
-Không cần cài đặt gì. Nhấp đúp (double-click) vào file `index.html` để mở trong trình duyệt.
+`index.html` をダブルクリックして、ブラウザで開く。
 
-Không có server hay cơ sở dữ liệu. Dữ liệu được lưu trong `localStorage` của trình duyệt.
+インストールやビルドは不要。Node.js もサーバーも使わない。
 
-## Công nghệ
+動作確認のときは、ブラウザのコンソール（F12 → Console）にエラーが出ていないことも確かめる。
 
-- Chỉ dùng **HTML, CSS, JavaScript thuần**.
-- Lưu dữ liệu bằng `localStorage`.
-- Dùng emoji/màu sắc thay cho hình ảnh.
+サーバーやデータベースはない。データはブラウザの `localStorage` に保存する。
 
-## Vai trò và file phụ trách
+## 役割と担当ファイル
 
-Mỗi vai trò chỉ sửa file của mình. Nhờ vậy ba người có thể làm cùng lúc mà không bị xung đột.
+アプリは HTML・CSS・JavaScript だけで作る（React、TypeScript、Vite、Node.js は使わない）。各役割は自分のファイルだけを変更する。こうすると、3人が同時に作業しても衝突しにくい。
 
-| Vai trò | Làm gì | File phụ trách |
+| 役割 | やること | 担当ファイル |
 |---|---|---|
-| Leader | Khung ứng dụng, giao ước giữa FE và BE, chuyển màn hình, kiểm tra cuối | `index.html`, `js/app.js`, `docs/api.md`, `README.md` |
-| FE | Màn hình người dùng nhìn thấy và bấm vào, hiển thị kết quả và lỗi | `js/ui/*.js`, `css/*.css` |
-| BE | Dữ liệu và quy tắc: lưu, đọc, kiểm tra, tính toán. Không đụng vào giao diện (DOM) | `js/api/*.js`, `js/store.js`, `js/rules.js` |
+| PM | 画面への組み込み、README、通し確認、Task 1 の PR マージ | `index.html`、`js/main.js`（Task 8 の組み込み）、`README.md` |
+| テックリード | 土台と FE/BE の約束（`docs/api.md`）を作る | `docs/api.md`、Task 1 で作る土台（`index.html`、`js/main.js`、各 JS/CSS の空ファイルと仮の `StampApi`） |
+| BE | データの保存、ルール、計算（画面には触らない） | `js/store.js`、`js/rules.js`、`js/api.js` |
+| FE | 画面の部品と見た目 | `js/checkout.js`、`js/card.js`、`css/style.css` |
+| QA | Task 1 の動作確認、Task 9 の通し確認への協力 | ファイルは変更しない（確認結果は PR のコメントに書く） |
 
-- `docs/api.md` là giao ước giữa FE và BE (tên hàm, tham số, giá trị trả về). Muốn đổi thì FE và BE thống nhất trước, rồi Leader sửa
-- FE chỉ gọi các hàm trong `js/api/`. FE không đọc `localStorage` trực tiếp
-- Các hàm của BE là `async` và trả về `Promise`, giống như một server thật. Khi lỗi thì `throw new Error("thông báo")`
-- Không thêm thư viện ngoài
+- テックリードと BE、FE と QA は同じ人が兼ねる
+- `docs/api.md` が FE と BE の約束。変更できるのはテックリードだけ。変えたいときは FE と BE が合意してから、テックリードが書き換える
+- FE は `StampApi`（`js/api.js` が公開する）の関数だけを呼ぶ。`localStorage` や `js/store.js` は直接触らない
+- BE の関数が拒否するときは `Error` を throw し、その `message` をそのまま画面に出す
+- `<script type="module">` は `file://` では動かないので使わない。通常の `<script>` を `store.js` → `rules.js` → `api.js` → `checkout.js` → `card.js` → `main.js` の順に読む
+- 外部ライブラリと画像は使わない。表示には絵文字と色を使う
 
-## Cách làm việc
+## 進め方
 
-1. Yêu cầu nằm ở `docs/requirements.md`, task nằm ở `docs/tasks.md` (khoảng 15 task, mỗi vai trò khoảng 5 task)
-2. Dùng `/create-issues` để chuyển các task thành Issue trên GitHub
-3. **Khi bắt đầu một task, dùng `/start-task <vai trò>`** (ví dụ `/start-task FE`). Bạn sẽ trở thành người phụ trách Issue đó và một nhánh mới sẽ được tạo
-4. Task 1 (Leader) làm trước. Sau khi Task 1 được merge, FE và BE bắt đầu cùng lúc
-5. Ghi `Closes #số` trong phần mô tả của PR. Khi PR được merge vào main, Issue sẽ tự đóng
-6. **Người tạo PR không tự merge.** Một người khác trong nhóm chuyển sang nhánh đó, mở `index.html` bằng double-click để kiểm tra "Điều kiện hoàn thành" và đảm bảo không có lỗi trong console, rồi merge
+1. 要件は `docs/requirements.md`、タスクは `docs/tasks.md` にある（全9タスク）
+2. `/create-issues` で、タスクを GitHub の Issue にする
+3. **タスクを始めるときは `/start-task <役割>` を使う**（例：`/start-task FE`）。その Issue の担当者になり、新しいブランチが作られる。一度に取り組むタスクは1つだけで、終わったら止まる
+4. Task 1（テックリード）を先に行う。Task 1 がマージされたあと、FE と BE が同時に始める
+5. PR の説明に `Closes #番号` を書く。PR が main にマージされると、Issue は自動で閉じる
+6. **PR を作った人は自分でマージしない。** 別のメンバーがそのブランチに切り替え、`index.html` をダブルクリックして開き、「完了の条件」を確認する。コンソールにエラーが出ていないことも確かめてから、マージする
