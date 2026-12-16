@@ -17,7 +17,7 @@
       "</label>" +
       '<p class="checkout-preview">獲得予定スタンプ: <strong class="checkout-preview-count">0</strong>個</p>' +
       '<button type="submit" class="checkout-submit">スタンプを付与する</button>' +
-      '<p class="checkout-error" role="alert" style="color: red;"></p>' +
+      '<p class="checkout-error error-message" role="alert"></p>' +
       "</form>";
 
     var form = el.querySelector(".checkout-form");
