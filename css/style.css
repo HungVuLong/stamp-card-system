@@ -1,3 +1,221 @@
 /* css/style.css */
-/* 担当: FE（Task 7 で見た目を整える） */
-/* Task 1 では空のファイルだけを用意する。 */
+/* 担当: FE（Task 7）
+   画像は使わず、色と絵文字だけで表現する。
+   対象クラスは js/checkout.js（checkout-*）と js/card.js（card-* / stamp-* / redeem-button）。 */
+
+:root {
+  --color-bg: #fff8ee;
+  --color-panel: #ffffff;
+  --color-border: #e8d5b5;
+  --color-text: #4a3420;
+  --color-muted: #8a7560;
+  --color-primary: #c9772b;
+  --color-primary-dark: #a85f1c;
+  --color-filled-bg: #ffe0a3;
+  --color-filled-border: #d98a1f;
+  --color-empty-bg: #f6f1e8;
+  --color-empty-border: #cdbfa8;
+  --color-disabled-bg: #d6d6d6;
+  --color-disabled-text: #8c8c8c;
+  --color-error: #d32f2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+.app-header {
+  padding: 16px;
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* 2つのエリア: 広い画面では横に並べ、狭い画面では縦に並べる */
+.app-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(74, 52, 32, 0.08);
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-border);
+  font-size: 1.15rem;
+}
+
+/* ---------- 会計・スタンプ付与（js/checkout.js） ---------- */
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.checkout-amount {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-empty-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: normal;
+}
+
+.checkout-amount:focus {
+  outline: 3px solid var(--color-filled-bg);
+  border-color: var(--color-primary);
+}
+
+.checkout-preview {
+  margin: 0;
+}
+
+.checkout-preview-count {
+  color: var(--color-primary-dark);
+  font-size: 1.4rem;
+}
+
+.checkout-submit,
+.redeem-button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-submit:hover,
+.redeem-button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.checkout-submit:focus-visible,
+.redeem-button:focus-visible {
+  outline: 3px solid var(--color-filled-bg);
+  outline-offset: 2px;
+}
+
+/* 押せないボタンはグレー */
+.checkout-submit:disabled,
+.redeem-button:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* ---------- スタンプカード・特典交換（js/card.js） ---------- */
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+}
+
+.card-label {
+  color: var(--color-muted);
+}
+
+.card-total,
+.card-remaining,
+.card-coupons {
+  font-size: 1.2rem;
+}
+
+.card-total {
+  color: var(--color-primary-dark);
+  font-size: 1.6rem;
+}
+
+/* 10枠（5個ずつ2段） */
+.stamp-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.stamp-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+  user-select: none;
+}
+
+/* 付与済み: 暖色の背景と実線の枠 */
+.stamp-slot.filled {
+  background: var(--color-filled-bg);
+  border: 2px solid var(--color-filled-border);
+}
+
+/* 空き: 薄い背景と点線の枠、中の ⬜ も薄くする */
+.stamp-slot.empty {
+  background: var(--color-empty-bg);
+  border: 2px dashed var(--color-empty-border);
+  opacity: 0.6;
+}
+
+.redeem-button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ---------- エラーメッセージ（赤） ---------- */
+
+.error-message,
+.checkout-error,
+[role="alert"] {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+.card-message,
+.checkout-error {
+  min-height: 1.6em;
+  margin-top: 8px;
+}
