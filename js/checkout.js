@@ -18,6 +18,7 @@
       '<p class="checkout-preview">獲得予定スタンプ: <strong class="checkout-preview-count">0</strong>個</p>' +
       '<button type="submit" class="checkout-submit">スタンプを付与する</button>' +
       '<p class="checkout-error error-message" role="alert"></p>' +
+      '<p class="checkout-message" role="status" aria-live="polite"></p>' +
       "</form>";
 
     var form = el.querySelector(".checkout-form");
@@ -25,9 +26,14 @@
     var countEl = el.querySelector(".checkout-preview-count");
     var button = el.querySelector(".checkout-submit");
     var errorEl = el.querySelector(".checkout-error");
+    var messageEl = el.querySelector(".checkout-message");
 
     function showError(message) {
       errorEl.textContent = message;
+    }
+
+    function showMessage(message) {
+      messageEl.textContent = message;
     }
 
     function setPreview(count) {
@@ -50,19 +56,40 @@
       }
     }
 
+    function getAddedStamps(result, rawValue) {
+      if (result && typeof result.addedStamps === "number") {
+        return result.addedStamps;
+      }
+      if (result && typeof result.added === "number") {
+        return result.added;
+      }
+      if (window.Rules && typeof window.Rules.parseAmount === "function" && typeof window.Rules.calcStamps === "function") {
+        return window.Rules.calcStamps(window.Rules.parseAmount(rawValue));
+      }
+      return 0;
+    }
+
     function submit() {
       if (submitting) {
         return;
       }
       submitting = true;
+      var rawValue = input.value;
       var state = null;
       try {
-        var result = StampApi.addStamps(input.value);
+        var result = StampApi.addStamps(rawValue);
+        var addedStamps = getAddedStamps(result, rawValue);
         state = result && result.state ? result.state : StampApi.getState();
         input.value = "";
         showError("");
         setPreview(0);
+        if (addedStamps > 0) {
+          showMessage("スタンプを" + addedStamps + "個付与しました。");
+        } else {
+          showMessage("500円未満のため、スタンプは付与されません。");
+        }
       } catch (err) {
+        showMessage("");
         showError(err.message);
       }
       submitting = false;
