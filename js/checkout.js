@@ -32,8 +32,9 @@
       errorEl.textContent = message;
     }
 
-    function showMessage(message) {
+    function showMessage(message, kind) {
       messageEl.textContent = message;
+      messageEl.className = "checkout-message" + (message && kind ? " checkout-message-" + kind : "");
     }
 
     function setPreview(count) {
@@ -42,6 +43,7 @@
 
     function updatePreview() {
       var rawValue = input.value;
+      showMessage("");
       if (rawValue.trim() === "") {
         showError("");
         setPreview(0);
@@ -84,9 +86,9 @@
         showError("");
         setPreview(0);
         if (addedStamps > 0) {
-          showMessage("スタンプを" + addedStamps + "個付与しました。");
+          showMessage("スタンプを" + addedStamps + "個付与しました。", "success");
         } else {
-          showMessage("500円未満のため、スタンプは付与されません。");
+          showMessage("500円未満のため、スタンプは付与されません。", "info");
         }
       } catch (err) {
         showMessage("");

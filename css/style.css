@@ -18,6 +18,8 @@
   --color-disabled-bg: #d6d6d6;
   --color-disabled-text: #8c8c8c;
   --color-error: #d32f2f;
+  --color-success: #2e7d32;
+  --color-success-bg: #e8f5e9;
 }
 
 * {
@@ -141,6 +143,34 @@ body {
   cursor: not-allowed;
 }
 
+/* 結果メッセージ: 成功（緑）/ 案内（暖色の中立）。エラーは赤の .checkout-error */
+.checkout-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--color-muted);
+  border-radius: 8px;
+  background: var(--color-empty-bg);
+  color: var(--color-text);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.checkout-message:empty {
+  display: none;
+}
+
+.checkout-message-success {
+  border-left-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.checkout-message-info {
+  border-left-color: var(--color-filled-border);
+  background: var(--color-filled-bg);
+  color: var(--color-primary-dark);
+}
+
 /* ---------- スタンプカード・特典交換（js/card.js） ---------- */
 
 .card-row {
@@ -218,4 +248,8 @@ body {
 .checkout-error {
   min-height: 1.6em;
   margin-top: 8px;
+}
+
+.checkout-error {
+  overflow-wrap: anywhere;
 }
